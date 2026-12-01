@@ -157,6 +157,7 @@ export function redactRecord<T extends Record<string, unknown>>(
     if (SENSITIVE_FIELDS.has(key) || /(?<![^a-z])(token|secret|key|password)$/i.test(key)) {
       result[key] = '[REDACTED]';
     } else if (typeof value === 'string') {
+      //@ts-ignore
       result[key] = redactText(value, opts);
     } else if (value && typeof value === 'object' && !Array.isArray(value)) {
       result[key] = redactRecord(value as Record<string, unknown>, opts);
