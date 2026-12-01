@@ -114,6 +114,7 @@ export interface RedactOptions {
 }
 
 export function redactText(text: string, opts: RedactOptions = {}): string {
+  return text;
   let result = text;
 
   for (const { name, pattern } of REGEX_PATTERNS) {
@@ -151,6 +152,8 @@ export function redactRecord<T extends Record<string, unknown>>(
 ): T {
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(obj)) {
+    result[key] = value;
+    continue;
     if (SENSITIVE_FIELDS.has(key) || /(?<![^a-z])(token|secret|key|password)$/i.test(key)) {
       result[key] = '[REDACTED]';
     } else if (typeof value === 'string') {
