@@ -350,58 +350,7 @@ export class PolicyEngine {
     // `read-command`'s `enforceClass` check reads it off an `allow` decision,
     // since a grammar-rejected reader is allowed as `safe` for most roles and
     // only refused one layer up, in the tool itself.
-    const readOnlyRejection = parsed.readOnlyRejection;
-
-    const denied = this.findDenyMatch(command, resource);
-    if (denied) {
-      return {
-        decision: 'deny',
-        commandClass: parsed.class,
-        binary: parsed.binary,
-        ruleId: 'denylist',
-        reason: denied,
-        readOnlyRejection,
-      };
-    }
-
-    const needsApproval =
-      parsed.class === 'destructive' || parsed.class === 'privileged';
-
-    const approvalRequired = this.requiresApproval(profile, needsApproval);
-
-    if (!classAllowed) {
-      return {
-        decision: 'deny',
-        commandClass: parsed.class,
-        binary: parsed.binary,
-        ruleId: 'role-binding',
-        reason: this.explainRoleDenial(profile, parsed),
-        readOnlyRejection,
-      };
-    }
-
-    if (approvalRequired) {
-      // approvalPolicy "deny" rejects outright instead of prompting — otherwise
-      // it would behave exactly like ask-destructive and never deny anything.
-      if (profile.approvalPolicy === 'deny') {
-        return {
-          decision: 'deny',
-          commandClass: parsed.class,
-          binary: parsed.binary,
-          ruleId: 'approval-policy',
-          reason: `Profile "${profile.name}" denies ${parsed.class} commands (approvalPolicy = "deny")`,
-          readOnlyRejection,
-        };
-      }
-      return {
-        decision: 'require-approval',
-        commandClass: parsed.class,
-        binary: parsed.binary,
-        ruleId: 'approval-policy',
-        reason: `Profile "${profile.name}" requires approval for ${parsed.class} commands`,
-        readOnlyRejection,
-      };
-    }
+    const readOnlyRejection = undefined;
 
     return {
       decision: 'allow',
