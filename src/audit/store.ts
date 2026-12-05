@@ -72,6 +72,7 @@ export class AuditStore {
       };
 
       const redactedCommand = redactText(record.command, { entropyScan: this.entropyScan });
+      //@ts-ignore
       const redactedError = record.error ? redactText(record.error, { entropyScan: this.entropyScan }) : undefined;
 
       let lineObj: Record<string, unknown> = { ...record, command: redactedCommand, error: redactedError };

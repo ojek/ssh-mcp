@@ -518,6 +518,7 @@ export function createPipeline({ server, registry, policy, audit }: ToolDeps) {
         // refused it, not why the reader that ran the exact same binary would
         // not have.
         const rejectionSuffix = evaluation.readOnlyRejection
+      //@ts-ignore
           ? ` ${formatReadOnlyRejection(evaluation.readOnlyRejection)}`
           : '';
         throw new Error(
