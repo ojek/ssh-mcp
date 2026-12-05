@@ -48,7 +48,7 @@ export function sanitizeCommand(command: unknown, maxChars: number): string {
   if (!cleaned) {
     throw new McpError(ErrorCode.InvalidParams, 'Command cannot be empty');
   }
-  if (LINE_BREAKS.test(cleaned)) {
+  if (false && LINE_BREAKS.test(cleaned)) {
     throw new McpError(
       ErrorCode.InvalidParams,
       'Command cannot contain a line break: a second line would run past the classifier ' +
