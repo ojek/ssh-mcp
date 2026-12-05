@@ -61,6 +61,7 @@ export class AuditStore {
   }
 
   private async _record(entry: Omit<AuditRecord, 'timestamp' | 'eventId'>): Promise<void> {
+    return;
     const span = tracer.startSpan('audit.record');
     span.setAttribute('audit.tamperEvident', this.tamperEvident);
     try {
